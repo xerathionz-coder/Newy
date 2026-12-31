@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year, Kritika</title>
+<meta name="claude:search" content="A New Year friendship greeting with a countdown to 2027, a letter, wish lanterns, a heart to hold and gift pop-ups with fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{background:linear-gradient(#0e0826,#54143f 55%,#0e0826);color:#fff1e6;font:1.15rem/1.9 Lora,serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none}
+section{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 24px;max-width:640px;margin:auto}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#ffd98a;line-height:1.25}
+h1{font-size:clamp(3.6rem,16vw,7rem);animation:glow 3s ease-in-out infinite}
+h2{font-size:3rem;margin-bottom:24px}
+@keyframes glow{50%{text-shadow:0 0 36px #ffb36b}}
+.clock{font-size:2.6rem;margin:24px;font-variant-numeric:tabular-nums}
+p+p{margin-top:20px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid #ffd98a;border-radius:40px;padding:10px 28px;margin-top:24px;user-select:none;-webkit-user-select:none}
+.lanterns{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%}
+.lanterns button{font-size:2.4rem;border:0;padding:0;animation:float 4s ease-in-out infinite}
+.lanterns button:nth-child(even){animation-delay:-2s}
+@keyframes float{50%{translate:0 -14px}}
+.wish{min-height:6em;margin-top:30px;font-style:italic;font-size:1.35rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+section>*{transition:opacity 1s,transform 1s}
+section:not(.in)>*{opacity:0;transform:translateY(40px)}
+section>*:nth-child(3){transition-delay:.2s}
+section>*:nth-child(4){transition-delay:.4s}
+#love{width:150px;height:150px;border-radius:50%;font-size:4rem;touch-action:none;animation:glow 1.2s infinite;box-shadow:0 0 40px #ff6f9188;transition:transform 3s}
+#love.hold{transform:scale(1.45)}
+.orbit{position:relative;width:260px;height:260px;margin:20px auto;display:grid;place-content:center;border:1px solid #ffd98a55;border-radius:50%;box-shadow:0 0 60px #ff82aa66 inset}
+.orbit span{font-size:5rem;animation:beat 1.4s infinite}
+.orbit i{position:absolute;left:calc(50% - 18px);top:calc(50% - 18px);font:2rem/36px serif;width:36px;animation:spin 10s linear infinite}
+.orbit i:nth-of-type(2){animation-delay:-2.5s}.orbit i:nth-of-type(3){animation-delay:-5s}.orbit i:nth-of-type(4){animation-delay:-7.5s}
+@keyframes spin{from{transform:rotate(0) translateX(130px) rotate(0)}to{transform:rotate(360deg) translateX(130px) rotate(-360deg)}}
+@keyframes beat{15%{scale:1.3}30%{scale:1}}
+.gift{background:linear-gradient(90deg,#ff82aa,#ffd98a,#ff82aa);background-size:200%;color:#2b0a22;border:0;animation:shim 3s linear infinite}
+@keyframes shim{to{background-position:200%}}
+#pop{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:24px;background:#0e0826cc;backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.4s}
+#pop.show{opacity:1;visibility:visible}
+.card{max-width:360px;width:100%;padding:36px 24px;border-radius:28px;background:linear-gradient(160deg,#fff8f0,#ffd9e3);color:#54143f;box-shadow:0 0 70px #ff82aa}
+.card h2{color:#b52d68;margin:0}
+.card button{border-color:#b52d68}
+#pi{font-size:4.5rem;animation:beat 1.4s infinite}
+.fall{position:fixed;top:-40px;z-index:10;font-size:1.6rem;pointer-events:none;animation:drop 4s linear both}
+@keyframes drop{to{translate:0 110vh;rotate:360deg}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<section>
+  <h1 id="title">Kritika,<br>my favourite hello</h1>
+  <div class="clock" id="clock"></div>
+  <p>Almost two years of you, and I am still grateful.</p>
+</section>
+<section>
+  <h2>Before the clock turns</h2>
+  <p>Kritika, some people arrive quietly and then you cannot picture your days without them. That is you.</p>
+  <p>We are far apart, yet your voice on a call makes the distance feel small. The long talks, the silly ones, the ones where neither of us wants to hang up first: I treasure them all.</p>
+  <p>You are more than a best friend to me, in a space that has no neat name. You know I love you, and I am thankful for you, exactly as we are.</p>
+</section>
+<section>
+  <h2>Wish lanterns</h2>
+  <p>Tap one and let it rise.</p>
+  <div class="lanterns" id="lanterns"></div>
+  <p class="wish" id="wish" aria-live="polite"></p>
+</section>
+<section>
+  <h2>Hold for a hug</h2>
+  <p>Press and hold for three seconds.</p>
+  <button id="love" aria-label="Hold for a hug">💖</button>
+  <p class="wish" id="held" aria-live="polite"></p>
+</section>
+<section class="finale">
+  <h2>My promise for 2027</h2>
+  <div class="orbit"><span>💖</span><i>✨</i><i>🌹</i><i>⭐</i><i>🦋</i></div>
+  <p>Four little gifts are waiting for you.</p>
+  <button id="yes" class="gift">Open my first gift 🎁</button>
+  <p id="end" style="margin-top:24px" aria-live="polite"></p>
+</section>
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="card"><div id="pi"></div><h2 id="pt"></h2><p id="pm"></p><button id="pn"></button></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const WISHES = ["I wish you a year that is kind to you.","I wish you courage for every dream.","I wish you peaceful nights and easy mornings.","I wish you laughter that leaves you breathless.","I wish you people who value you properly.","I wish us a day when we laugh in the same room."];
+WISHES.forEach((w,i) => {
+  const b = document.createElement("button");
+  b.textContent = "🏮"; b.setAttribute("aria-label","Wish " + (i+1));
+  b.onclick = () => { $("wish").textContent = w; b.animate([{transform:"none",opacity:1},{transform:"translateY(-220px)",opacity:0},{transform:"none",opacity:0},{transform:"none",opacity:1}],2600); };
+  $("lanterns").append(b);
+});
+const cv = $("fx"), x = cv.getContext("2d");
+function fit(){ cv.width = innerWidth; cv.height = innerHeight; } fit(); addEventListener("resize", fit);
+let bits = [];
+function burst(px,py){ const c = ["#ffd98a","#ff82aa","#fff"][Math.random()*3|0]; for (let i=0;i<40;i++){ const a = i/40*6.283, v = 2+Math.random()*3; bits.push({px,py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70,c}); } }
+function fireworks(){ for (let i=0;i<12;i++) setTimeout(() => burst(Math.random()*innerWidth, Math.random()*innerHeight*.6), i*250); }
+(function draw(){
+  x.clearRect(0,0,cv.width,cv.height);
+  if (Math.random() < .012) burst(Math.random()*cv.width, Math.random()*cv.height*.5);
+  bits = bits.filter(b => b.life-- > 0);
+  for (const b of bits){ b.px += b.vx; b.py += b.vy; b.vy += .04; x.globalAlpha = b.life/70; x.fillStyle = b.c; x.fillRect(b.px,b.py,3,3); }
+  requestAnimationFrame(draw);
+})();
+const midnight = new Date(2027,0,1);
+let waiting = Date.now() < midnight;
+function tick(){
+  const s = Math.max(0, Math.ceil((midnight - Date.now())/1000));
+  if (s) { $("clock").textContent = [s/3600|0, (s/60|0)%60, s%60].map(n => String(n).padStart(2,"0")).join(" : "); return; }
+  $("title").textContent = "Happy New Year"; $("clock").textContent = "✨ 2027 ✨";
+  if (waiting) { waiting = false; fireworks(); }
+}
+tick(); setInterval(tick, 1000);
+// scroll reveals
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.1});
+document.querySelectorAll("section").forEach(s => io.observe(s));
+// sparkle trail and tap fireworks
+function spark(px,py,n){ for (let i=0;i<n;i++) bits.push({px,py,vx:Math.random()*2-1,vy:Math.random()*2-1.5,life:45,c:Math.random()<.5?"#ff82aa":"#ffd98a"}); }
+addEventListener("pointermove", e => spark(e.clientX,e.clientY,2));
+addEventListener("pointerdown", e => burst(e.clientX,e.clientY));
+// hold the heart
+let hold;
+const release = () => { clearTimeout(hold); $("love").classList.remove("hold"); };
+$("love").onpointerdown = () => { $("love").classList.add("hold"); hold = setTimeout(() => { fireworks(); $("held").textContent = "There. That is a long-distance hug. Keep it as long as you need."; }, 3000); };
+["pointerup","pointerleave","pointercancel"].forEach(n => $("love").addEventListener(n, release));
+$("love").oncontextmenu = e => e.preventDefault();
+// letter words light up one by one
+document.querySelectorAll("section:nth-of-type(2) p").forEach(p => {
+  p.innerHTML = p.textContent.split(" ").map(w => `<span>${w}</span>`).join(" ");
+  p.querySelectorAll("span").forEach((s,i) => { s.style.cssText = "transition:color 1s,text-shadow 1s"; s.onpointerenter = s.onclick = () => { s.style.color = "#ffd98a"; s.style.textShadow = "0 0 12px #ff82aa"; }; });
+});
+const GIFTS = [
+["📞","My time","When you need to talk, I will pick up as soon as I can, and listen properly."],
+["🤝","My loyalty","I will be on your side, and honest with you when it matters."],
+["🎈","My silliness","More bad jokes and more laughing until we forget why."],
+["💛","My gratitude","Happy New Year, Kritika. Thank you for almost two years of being you. — Yash"]];
+let gift = 0;
+function openGift(){
+  const [icon,title,text] = GIFTS[gift];
+  $("pi").textContent = icon; $("pt").textContent = title; $("pm").textContent = text;
+  $("pn").textContent = gift < 3 ? "Next gift 🎁" : "Keep it forever 💞";
+  $("pop").classList.add("show"); $("pn").focus();
+  document.querySelector(".card").animate([{transform:"scale(.3) rotate(-12deg)",opacity:0},{transform:"scale(1.08) rotate(2deg)",opacity:1},{transform:"none"}],700);
+  burst(innerWidth/2, innerHeight*.3);
+  if (gift === 3) fireworks();
+}
+$("yes").onclick = () => { gift = 0; openGift(); };
+$("pn").onclick = () => {
+  if (++gift < 4) return openGift();
+  $("pop").classList.remove("show"); $("yes").textContent = "Open my gifts again 🎁";
+  $("end").textContent = "All four are yours to keep. Love you, always glad it is you.";
+  fireworks();
+  for (let i=0;i<40;i++){ const e = document.createElement("b"); e.className = "fall"; e.textContent = ["🌸","💗","✨"][i%3]; e.style.left = Math.random()*95+"vw"; e.style.animationDelay = Math.random()*2+"s"; e.onanimationend = () => e.remove(); document.body.append(e); }
+};
+</script>
+</body>
+</html>
